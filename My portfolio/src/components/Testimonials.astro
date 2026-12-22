@@ -1,0 +1,26 @@
+---
+import { testimonials } from '../data/site';
+const [lead, ...rest] = testimonials;
+---
+
+<div class="grid gap-6 lg:grid-cols-12">
+  <figure class="rounded-3xl bg-ink p-8 text-card sm:p-12 lg:col-span-7" data-reveal>
+    <span class="font-display text-7xl leading-none text-accent" aria-hidden="true">“</span>
+    <blockquote class="-mt-4 font-display text-2xl leading-snug sm:text-3xl">{lead.quote}</blockquote>
+    <figcaption class="mt-8 text-sm text-card/70">
+      <span class="font-semibold text-card">{lead.name}</span> · {lead.role}
+    </figcaption>
+  </figure>
+  <div class="grid gap-6 lg:col-span-5">
+    {
+      rest.map((t, i) => (
+        <figure class="rounded-3xl border border-line bg-card p-7" data-reveal style={`--d:${(i + 1) * 90}ms`}>
+          <blockquote class="font-display text-xl leading-snug">“{t.quote}”</blockquote>
+          <figcaption class="mt-5 text-sm text-muted">
+            <span class="font-semibold text-ink">{t.name}</span> · {t.role}
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+</div>

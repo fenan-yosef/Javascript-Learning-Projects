@@ -1,0 +1,106 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { Image, getImage } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Gallery from '../../components/Gallery.astro';
+import ProjectLinks from '../../components/ProjectLinks.astro';
+import Icon from '../../components/Icon.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return all.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, next: all[(i + 1) % all.length] },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+  next: CollectionEntry<'projects'>;
+}
+const { project, next } = Astro.props;
+const p = project.data;
+const { Content } = await render(project);
+const og = await getImage({ src: p.screenshots[0].src, width: 1200, format: 'jpg' });
+
+const appUrl = p.links.playStore ?? p.links.appStore ?? p.links.live;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': p.links.playStore || p.links.appStore ? 'SoftwareApplication' : 'CreativeWork',
+    name: p.name,
+    description: p.summary,
+    ...(appUrl ? { url: appUrl } : {}),
+    ...(p.links.playStore || p.links.appStore ? { operatingSystem: p.links.appStore ? 'Android, iOS' : 'Android', applicationCategory: 'MobileApplication' } : {}),
+    creator: { '@type': 'Person', name: site.name, url: site.url },
+    keywords: p.stack.join(', '),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Work', item: `${site.url}/#work` },
+      { '@type': 'ListItem', position: 2, name: p.name, item: `${site.url}/work/${project.id}/` },
+    ],
+  },
+];
+---
+
+<Base title={`${p.name}: ${p.kind}`} description={p.summary} image={og.src} type="article" jsonLd={jsonLd}>
+  <article>
+    <header class="wrap pt-10 pb-12 sm:pt-14">
+      <a href="/#work" class="inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><Icon name="arrow-left" /> All work</a>
+      <div class="mt-10 flex flex-wrap items-center gap-4" data-reveal>
+        {p.icon && <Image src={p.icon} alt="" width={64} height={64} class="h-16 w-16 rounded-2xl border border-line" />}
+        <p class="eyebrow">{p.kind} · {p.year}</p>
+      </div>
+      <h1 class="mt-5 max-w-4xl text-5xl leading-[1.02] sm:text-7xl" data-reveal style="--d:60ms">{p.name}</h1>
+      <p class="mt-6 max-w-2xl text-xl leading-relaxed text-ink/80" data-reveal style="--d:120ms">{p.summary}</p>
+      <div class="mt-8" data-reveal style="--d:180ms">
+        <ProjectLinks links={p.links} status={p.status} large />
+      </div>
+    </header>
+
+    <section aria-label="Screenshots" class="border-y border-line py-10" style={`background: color-mix(in oklab, ${p.accent} 8%, var(--color-paper));`}>
+      <div class="wrap">
+        <Gallery shots={p.screenshots} frame={p.frame} />
+      </div>
+    </section>
+
+    <div class="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
+      <aside class="space-y-8 lg:col-span-4">
+        <div>
+          <p class="eyebrow">Role</p>
+          <p class="mt-2 font-display text-2xl">{p.role === 'Built' ? 'Built it' : 'Contributed'}</p>
+          {p.roleNote && <p class="mt-1 text-sm text-muted">{p.roleNote}</p>}
+        </div>
+        {p.client && (
+          <div>
+            <p class="eyebrow">Client</p>
+            <p class="mt-2">{p.client}</p>
+          </div>
+        )}
+        <div>
+          <p class="eyebrow">Stack</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {p.stack.map((s) => <li class="chip">{s}</li>)}
+          </ul>
+        </div>
+      </aside>
+      <div class="prose-case max-w-2xl lg:col-span-8">
+        <Content />
+      </div>
+    </div>
+
+    <nav aria-label="Next project" class="border-t border-line">
+      <a href={`/work/${next.id}/`} class="wrap group flex items-center justify-between gap-6 py-12">
+        <span>
+          <span class="eyebrow">Next project</span>
+          <span class="mt-2 block font-display text-3xl group-hover:text-accent-ink sm:text-5xl">{next.data.name}</span>
+        </span>
+        <Icon name="arrow" class="h-8 w-8 text-muted transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent" />
+      </a>
+    </nav>
+  </article>
+</Base>

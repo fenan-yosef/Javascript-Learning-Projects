@@ -1,0 +1,50 @@
+---
+// Wraps a screenshot in a phone, browser or plain "poster" frame.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  kind: 'phone' | 'browser' | 'poster';
+  src: ImageMetadata;
+  alt: string;
+  widths?: number[];
+  sizes?: string;
+  priority?: boolean;
+  url?: string;
+  class?: string;
+}
+const { kind, src, alt, widths = [320, 480, 720], sizes = '(min-width: 1024px) 360px, 80vw', priority = false, url, class: cls = '' } = Astro.props;
+const host = url ? new URL(url).host : '';
+const loading = priority ? 'eager' : 'lazy';
+---
+
+{
+  kind === 'phone' && (
+    <div class:list={['relative mx-auto aspect-[9/19] w-full max-w-[280px] rounded-[2.4rem] bg-ink p-[9px] shadow-[0_30px_60px_-25px_rgba(22,19,15,0.45)]', cls]}>
+      <div class="relative h-full w-full overflow-hidden rounded-[1.9rem] bg-ink">
+        <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} fetchpriority={priority ? 'high' : 'auto'} class="h-full w-full object-cover object-top" />
+        <span class="absolute top-2 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full bg-ink" aria-hidden="true" />
+      </div>
+    </div>
+  )
+}
+{
+  kind === 'browser' && (
+    <div class:list={['overflow-hidden rounded-2xl border border-line bg-card shadow-[0_24px_50px_-28px_rgba(22,19,15,0.35)]', cls]}>
+      <div class="flex items-center gap-2 border-b border-line px-4 py-2.5" aria-hidden="true">
+        <span class="h-2.5 w-2.5 rounded-full bg-line" />
+        <span class="h-2.5 w-2.5 rounded-full bg-line" />
+        <span class="h-2.5 w-2.5 rounded-full bg-line" />
+        {host && <span class="ml-3 truncate rounded-md bg-paper px-2.5 py-0.5 font-mono text-[11px] text-muted">{host}</span>}
+      </div>
+      <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} class="aspect-[16/10] w-full object-cover object-top" />
+    </div>
+  )
+}
+{
+  kind === 'poster' && (
+    <div class:list={['overflow-hidden rounded-2xl shadow-[0_24px_50px_-28px_rgba(22,19,15,0.35)]', cls]}>
+      <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} class="h-full w-full object-cover object-top" />
+    </div>
+  )
+}

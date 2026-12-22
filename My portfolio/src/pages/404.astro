@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+---
+
+<Base title="Page not found" description="This page doesn't exist. See Fenan Yosef's shipped apps instead.">
+  <section class="wrap flex min-h-[70dvh] flex-col items-start justify-center py-20">
+    <p class="eyebrow">404</p>
+    <h1 class="mt-4 text-5xl sm:text-7xl">This screen never shipped.</h1>
+    <p class="mt-6 max-w-md text-lg text-muted">The page you're looking for isn't here. The apps that did ship are one click away.</p>
+    <a href="/#work" class="btn-primary mt-8" data-magnetic>See the work <Icon name="arrow" /></a>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+const updated = new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+---
+
+<footer class="border-t border-line">
+  <div class="wrap flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+    <p>© {year} {site.name}. Built with Astro and three.js, no templates.</p>
+    <p>Updated {updated}</p>
+  </div>
+</footer>

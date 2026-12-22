@@ -1,0 +1,34 @@
+---
+// Renders a button only for links that exist. No dead buttons.
+import Icon from './Icon.astro';
+
+interface Props {
+  links: { playStore?: string; appStore?: string; live?: string; github?: string };
+  caseStudy?: string;
+  status?: 'live' | 'coming-soon';
+  large?: boolean;
+}
+const { links, caseStudy, status = 'live', large = false } = Astro.props;
+const items = [
+  links.playStore && { href: links.playStore, label: 'Google Play', icon: 'play' as const },
+  links.appStore && { href: links.appStore, label: 'App Store', icon: 'apple' as const },
+  links.live && { href: links.live, label: 'Live site', icon: 'globe' as const },
+  links.github && { href: links.github, label: 'GitHub', icon: 'github' as const },
+].filter(Boolean) as { href: string; label: string; icon: 'play' | 'apple' | 'globe' | 'github' }[];
+const cls = large ? 'link-btn !px-4 !py-2 !text-sm' : 'link-btn';
+---
+
+<div class="flex flex-wrap items-center gap-2">
+  {caseStudy && (
+    <a href={caseStudy} class:list={[cls, '!border-ink !bg-ink !text-card hover:!bg-accent hover:!border-accent']}>
+      Case study <Icon name="arrow" class="h-3.5 w-3.5" />
+    </a>
+  )}
+  {items.map((i) => (
+    <a href={i.href} class={cls} target="_blank" rel="noopener">
+      <Icon name={i.icon} class="h-3.5 w-3.5" />
+      {i.label}
+    </a>
+  ))}
+  {status === 'coming-soon' && <span class="chip !border-moss/30 !text-moss">Coming soon to Google Play</span>}
+</div>

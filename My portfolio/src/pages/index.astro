@@ -1,0 +1,122 @@
+---
+import { getCollection } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import Timeline from '../components/Timeline.astro';
+import Testimonials from '../components/Testimonials.astro';
+import Contact from '../components/Contact.astro';
+import Icon from '../components/Icon.astro';
+import { about, skills } from '../data/site';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const featured = projects.filter((p) => p.data.featured);
+const more = projects.filter((p) => !p.data.featured);
+const shelf = projects.filter((p) => p.data.icon);
+---
+
+<Base>
+  <Hero />
+
+  <!-- Shipped shelf -->
+  <section aria-label="Apps" class="border-y border-line bg-card/60">
+    <div class="wrap flex flex-wrap items-center gap-x-8 gap-y-4 py-6">
+      <p class="eyebrow">On the stores</p>
+      {
+        shelf.map((p) => (
+          <a href={`/work/${p.id}/`} class="group flex items-center gap-2.5 text-sm font-medium">
+            <Image src={p.data.icon!} alt="" width={32} height={32} class="h-8 w-8 rounded-lg border border-line transition-transform group-hover:-rotate-6" />
+            <span>{p.data.name}</span>
+            <span class:list={['text-xs', p.data.status === 'live' ? 'text-accent-ink' : 'text-moss']}>
+              {p.data.status === 'live' ? 'Google Play' : 'Coming soon'}
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Work -->
+  <section id="work" class="scroll-mt-20">
+    <div class="wrap py-20 sm:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-6" data-reveal>
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="mt-4 text-4xl sm:text-6xl">Apps I've shipped</h2>
+        </div>
+        <p class="max-w-sm text-muted">Each project lists what I built myself. Client and NDA products show the public app, not the code.</p>
+      </div>
+      <div class="mt-14 grid gap-8 md:grid-cols-2">
+        {featured.map((p, i) => <ProjectCard project={p} index={i} />)}
+      </div>
+
+      {more.length > 0 && (
+        <div class="mt-20">
+          <h3 class="text-2xl" data-reveal>More builds</h3>
+          <ul class="mt-6 divide-y divide-line border-y border-line">
+            {more.map((p, i) => (
+              <li data-reveal style={`--d:${i * 60}ms`}>
+                <a href={`/work/${p.id}/`} class="group grid grid-cols-[1fr_auto] items-center gap-4 py-5 sm:grid-cols-[14rem_1fr_auto]">
+                  <span class="font-display text-xl group-hover:text-accent-ink">{p.data.name}</span>
+                  <span class="col-span-2 row-start-2 text-sm text-muted sm:col-span-1 sm:row-start-auto">{p.data.summary}</span>
+                  <Icon name="arrow" class="h-5 w-5 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="scroll-mt-20 border-t border-line">
+    <div class="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-reveal>
+        <p class="eyebrow">Experience</p>
+        <h2 class="mt-4 text-4xl sm:text-5xl">Where I've worked</h2>
+        <p class="mt-5 text-muted">Remote for teams in the UAE, Lebanon, the UK and the US, and on-site in Addis Ababa.</p>
+      </div>
+      <div class="lg:col-span-8">
+        <Timeline />
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section aria-label="What clients say" class="border-t border-line">
+    <div class="wrap py-20 sm:py-28">
+      <p class="eyebrow" data-reveal>What clients say</p>
+      <div class="mt-8"><Testimonials /></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="scroll-mt-20 border-t border-line">
+    <div class="wrap grid gap-12 py-20 sm:py-28 lg:grid-cols-12">
+      <div class="lg:col-span-4" data-reveal>
+        <p class="eyebrow">About</p>
+        <h2 class="mt-4 text-4xl sm:text-5xl">Engineer first, shipper always</h2>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed text-ink/85 lg:col-span-8" data-reveal style="--d:80ms">
+        {about.map((p) => <p>{p}</p>)}
+        <dl class="grid gap-6 border-t border-line pt-8 sm:grid-cols-2">
+          {skills.map((s) => (
+            <div>
+              <dt class="eyebrow">{s.group}</dt>
+              <dd class="mt-2 text-base text-ink/80">{s.items.join(' · ')}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="scroll-mt-20 border-t border-line">
+    <div class="wrap py-20 sm:py-28">
+      <Contact />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,46 @@
+---
+import { site } from '../data/site';
+import Icon from './Icon.astro';
+const socials = [
+  { href: site.links.github, label: 'GitHub', handle: 'fenan-yosef', icon: 'github' as const },
+  { href: site.links.linkedin, label: 'LinkedIn', handle: 'Fenan Yosef', icon: 'linkedin' as const },
+  { href: site.links.upwork, label: 'Upwork', handle: 'Top Rated · 100% JSS', icon: 'upwork' as const },
+];
+---
+
+<div class="grid gap-10 lg:grid-cols-12 lg:items-end">
+  <div class="lg:col-span-7" data-reveal>
+    <p class="eyebrow">Contact</p>
+    <h2 class="mt-4 text-5xl leading-[1.02] sm:text-7xl">
+      Have an app to ship?
+      <span class="block text-muted italic">Let's talk.</span>
+    </h2>
+    <p class="mt-6 max-w-lg text-lg text-ink/80">
+      I reply within a day. {site.timezone}.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <a href={`mailto:${site.email}`} class="btn-primary" data-magnetic><Icon name="mail" /> {site.email}</a>
+      <button type="button" class="btn-ghost" data-copy={site.email}>
+        <Icon name="copy" /> <span data-copy-label>Copy email</span>
+      </button>
+    </div>
+  </div>
+  <ul class="grid gap-3 lg:col-span-5" data-reveal style="--d:120ms">
+    {
+      socials.map((s) => (
+        <li>
+          <a href={s.href} target="_blank" rel="noopener me" class="group flex items-center justify-between gap-4 rounded-2xl border border-line bg-card px-5 py-4 transition-colors hover:border-ink">
+            <span class="flex items-center gap-3">
+              <Icon name={s.icon} class="h-5 w-5" />
+              <span>
+                <span class="block font-semibold">{s.label}</span>
+                <span class="block text-xs text-muted">{s.handle}</span>
+              </span>
+            </span>
+            <Icon name="arrow" class="h-4 w-4 text-muted transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent" />
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
