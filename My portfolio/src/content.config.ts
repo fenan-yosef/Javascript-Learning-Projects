@@ -31,7 +31,7 @@ const projects = defineCollection({
         .default({}),
       screenshots: z
         .array(z.object({ src: image(), alt: z.string() }))
-        .min(1),
+        .default([]),
     }),
 });
 

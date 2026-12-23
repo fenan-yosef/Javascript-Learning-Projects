@@ -24,14 +24,14 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 
 type Tex = { app: string; src: string; island: boolean };
 
-// Dimensions in "phone widths" so they match the CSS frame (280px wide, 9:19, 9px bezel).
+// Dimensions in "phone widths" so they match the CSS frame (280px wide, 9px bezel, 688:1430 screen).
 const W = 1;
-const H = 19 / 9;
 const D = 0.085;
 const BEZEL = 9 / 280;
 const R = 38.4 / 280; // 2.4rem
 const SW = W - BEZEL * 2;
-const SH = H - BEZEL * 2;
+const SH = (SW * 1430) / 688;
+const H = SH + BEZEL * 2;
 const SR = R - BEZEL; // concentric with the body, so the bezel is even all round
 
 function roundedShape(w: number, h: number, r: number): Shape {

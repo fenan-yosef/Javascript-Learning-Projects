@@ -15,12 +15,10 @@ accent: '#2D8CFF'
 links:
   playStore: https://play.google.com/store/apps/details?id=com.moderate.mobileapp
 screenshots:
-  - { src: ../../assets/projects/moderate/overview.jpg, alt: Moderate overview screen with AI tool tiles }
   - { src: ../../assets/projects/moderate/grading.jpg, alt: Collaborative grading with scores and comments }
   - { src: ../../assets/projects/moderate/ai-tools.jpg, alt: AI transcriber, grader, content detector and similarity checker }
   - { src: ../../assets/projects/moderate/ai-report.jpg, alt: AI content detection report with charts }
   - { src: ../../assets/projects/moderate/comments.jpg, alt: In-document comment threads on a student essay }
-  - { src: ../../assets/projects/moderate/uploads.jpg, alt: Document upload screen }
   - { src: ../../assets/projects/moderate/messenger.jpg, alt: Secure messenger between educators }
 ---
 

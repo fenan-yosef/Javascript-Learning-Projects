@@ -22,7 +22,7 @@ interface Props {
 const { project, next } = Astro.props;
 const p = project.data;
 const { Content } = await render(project);
-const og = await getImage({ src: p.screenshots[0].src, width: 1200, format: 'jpg' });
+const og = p.screenshots[0] && (await getImage({ src: p.screenshots[0].src, width: 1200, format: 'jpg' }));
 
 const appUrl = p.links.playStore ?? p.links.appStore ?? p.links.live;
 const jsonLd = [
@@ -47,7 +47,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={`${p.name}: ${p.kind}`} description={p.summary} image={og.src} type="article" jsonLd={jsonLd}>
+<Base title={`${p.name}: ${p.kind}`} description={p.summary} image={og?.src} type="article" jsonLd={jsonLd}>
   <article>
     <header class="wrap pt-10 pb-12 sm:pt-14">
       <a href="/#work" class="inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><Icon name="arrow-left" /> All work</a>
@@ -62,11 +62,11 @@ const jsonLd = [
       </div>
     </header>
 
-    <section aria-label="Screenshots" class="border-y border-line py-10" style={`background: color-mix(in oklab, ${p.accent} 8%, var(--color-paper));`}>
+    {p.screenshots.length > 0 && <section aria-label="Screenshots" class="border-y border-line py-10" style={`background: color-mix(in oklab, ${p.accent} 8%, var(--color-paper));`}>
       <div class="wrap">
         <Gallery shots={p.screenshots} frame={p.frame} />
       </div>
-    </section>
+    </section>}
 
     <div class="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-12">
       <aside class="space-y-8 lg:col-span-4">

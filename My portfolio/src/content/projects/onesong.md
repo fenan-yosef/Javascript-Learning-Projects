@@ -17,7 +17,6 @@ links:
 screenshots:
   - { src: ../../assets/projects/onesong/dj-console.jpg, alt: OneSong DJ console with a live event and event code }
   - { src: ../../assets/projects/onesong/join.jpg, alt: Attendee screen for joining a live event by code or nearby search }
-  - { src: ../../assets/projects/onesong/nearby.jpg, alt: Map-based list of live music events nearby }
   - { src: ../../assets/projects/onesong/vibe-check.jpg, alt: Vibe check screen measuring crowd energy from the microphone }
   - { src: ../../assets/projects/onesong/tip-wallet.jpg, alt: Notes wallet for tipping DJs and requesting songs }
 ---
