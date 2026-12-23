@@ -2,7 +2,7 @@
 name: Fixano
 summary: Full-stack app for booking a cleaning service in the US. Browse before-and-after work, book and track orders.
 role: Contributed
-roleNote: Full-stack development, as part of the team
+roleNote: Part of the team that built it
 year: '2026'
 kind: Full-stack app · Services
 stack: [Full-stack, Mobile app]
