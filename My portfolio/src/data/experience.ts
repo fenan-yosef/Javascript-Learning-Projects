@@ -11,7 +11,7 @@ export const experience: Role[] = [
   {
     company: 'DALVE ME',
     title: 'Mobile Application Developer (contract)',
-    dates: 'Jul 2026 – Sep 2026',
+    dates: 'Jul 2026 – Dec 2026',
     place: 'UAE · Remote',
     points: [
       'Flutter mobile work across the company’s product line, from client requirements to App Store and Google Play releases.',
