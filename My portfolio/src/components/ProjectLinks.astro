@@ -7,8 +7,10 @@ interface Props {
   caseStudy?: string;
   status?: 'live' | 'coming-soon';
   large?: boolean;
+  /** The source exists but the repo is private: say so instead of showing no code link. */
+  privateRepo?: boolean;
 }
-const { links, caseStudy, status = 'live', large = false } = Astro.props;
+const { links, caseStudy, status = 'live', large = false, privateRepo = false } = Astro.props;
 const items = [
   links.playStore && { href: links.playStore, label: 'Google Play', icon: 'play' as const },
   links.appStore && { href: links.appStore, label: 'App Store', icon: 'apple' as const },
@@ -30,5 +32,8 @@ const cls = large ? 'link-btn !px-4 !py-2 !text-sm' : 'link-btn';
       {i.label}
     </a>
   ))}
+  {privateRepo && (
+    <span class:list={['chip', large && '!px-4 !py-2 !text-sm']}><Icon name="lock" class="h-3.5 w-3.5" />Private repo</span>
+  )}
   {status === 'coming-soon' && <span class="chip !border-moss/30 !text-moss">Coming soon to Google Play</span>}
 </div>

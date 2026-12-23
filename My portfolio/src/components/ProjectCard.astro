@@ -60,7 +60,7 @@ const shipped = p.status === 'live' && (p.links.playStore || p.links.appStore);
     <p class="text-[15px] leading-relaxed text-ink/80">{p.summary}</p>
     <p class="text-xs text-muted">{p.stack.slice(0, 5).join(' · ')}</p>
     <div class="relative z-10">
-      <ProjectLinks links={p.links} status={p.status} />
+      <ProjectLinks links={p.links} status={p.status} privateRepo={p.privateRepo} />
     </div>
   </div>
 </article>

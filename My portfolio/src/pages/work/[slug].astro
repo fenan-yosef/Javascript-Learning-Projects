@@ -58,7 +58,7 @@ const jsonLd = [
       <h1 class="mt-5 max-w-4xl text-5xl leading-[1.02] sm:text-7xl" data-reveal style="--d:60ms">{p.name}</h1>
       <p class="mt-6 max-w-2xl text-xl leading-relaxed text-ink/80" data-reveal style="--d:120ms">{p.summary}</p>
       <div class="mt-8" data-reveal style="--d:180ms">
-        <ProjectLinks links={p.links} status={p.status} large />
+        <ProjectLinks links={p.links} status={p.status} privateRepo={p.privateRepo} large />
       </div>
     </header>
 

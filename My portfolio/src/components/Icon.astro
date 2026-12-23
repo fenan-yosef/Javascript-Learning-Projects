@@ -1,7 +1,7 @@
 ---
 // Small inline icon set: no icon font, no extra requests.
 interface Props {
-  name: 'github' | 'linkedin' | 'upwork' | 'play' | 'apple' | 'globe' | 'arrow' | 'arrow-left' | 'mail' | 'download' | 'copy';
+  name: 'github' | 'linkedin' | 'upwork' | 'play' | 'apple' | 'globe' | 'arrow' | 'arrow-left' | 'mail' | 'download' | 'copy' | 'lock';
   class?: string;
 }
 const { name, class: cls = 'h-4 w-4' } = Astro.props;
@@ -21,6 +21,7 @@ const paths: Record<Props['name'], string> = {
   'arrow-left': '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6"/>',
   mail: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M3.5 6.5h17v11h-17zM4 7l8 6 8-6"/>',
   download: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14"/>',
+  lock: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11"/>',
   copy: '<path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M9 9h10v11H9zM5 15V4h10"/>',
 };
 ---

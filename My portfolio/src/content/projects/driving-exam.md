@@ -9,6 +9,7 @@ stack: [Flutter, Dart, Cloudflare R2, Node.js, Admin dashboard]
 featured: true
 order: 4
 status: coming-soon
+privateRepo: true
 frame: phone
 icon: ../../assets/projects/driving-exam/icon.png
 accent: '#1F8A5B'

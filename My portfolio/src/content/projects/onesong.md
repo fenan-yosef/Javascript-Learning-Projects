@@ -8,6 +8,7 @@ kind: Mobile + web platform
 stack: [Flutter, React, Vite, Firebase, Cloud Functions, Spotify API, StoreKit, Play Billing]
 featured: true
 order: 1
+privateRepo: true
 frame: phone
 island: true
 icon: ../../assets/projects/onesong/icon.png
