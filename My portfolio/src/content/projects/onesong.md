@@ -1,6 +1,6 @@
 ---
 name: OneSong
-summary: Real-time song requests for DJs and crowds. Web app, Cloud Functions and Flutter apps on the App Store and Google Play.
+summary: Real-time song requests for DJs and crowds. Web app, Cloud Functions and a Flutter app, live on Google Play.
 role: Built
 roleNote: Sole engineer on the Upwork contract, Apr–Nov 2026
 year: '2026'
@@ -28,9 +28,9 @@ OneSong connects a DJ with the people on the dance floor. Attendees join an even
 - **One monorepo, three apps:** a React + Vite web app, Firebase Cloud Functions, and a Flutter app for iOS and Android.
 - **Real-time queues:** Firestore and the Realtime Database keep requests, votes and the live queue in sync for everyone in the room. Spotify API search powers song requests.
 - **Payments:** a dynamic paywall, StoreKit and Google Play in-app purchase pricing kept in sync, and tipping and payout flows handled in background transactions.
-- **Releases:** I shipped the Flutter builds to the App Store and Google Play myself, including deep links, push notifications, signing and store review.
+- **Releases:** I shipped the Android build to Google Play, including deep links, push notifications and signing. The iOS release to the App Store is in progress.
 - **Hardening:** security rules, password resets through Resend, and bounded notification inboxes.
 
 ## Outcome
 
-The apps are live on both stores. The client's review: *"Very clear communication, felt like the more technically sound and experienced and driven version of myself without being a yes person."*
+OneSong is live on Google Play, and the App Store release is on its way. The client's review: *"Very clear communication, felt like the more technically sound and experienced and driven version of myself without being a yes person."*

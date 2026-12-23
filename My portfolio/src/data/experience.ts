@@ -24,7 +24,7 @@ export const experience: Role[] = [
     dates: '2024 – present',
     place: 'Remote · Top Rated · 100% JSS',
     points: [
-      'Built OneSong end to end: a React web app, Firebase Cloud Functions and a Flutter app published to the App Store and Google Play.',
+      'Built OneSong end to end: a React web app, Firebase Cloud Functions and a Flutter app live on Google Play, with the App Store release in progress.',
       'Smaller web, design and bot projects for clients in Germany, the US and Ethiopia.',
     ],
   },

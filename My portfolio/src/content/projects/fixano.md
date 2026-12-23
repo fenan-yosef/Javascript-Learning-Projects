@@ -1,11 +1,11 @@
 ---
 name: Fixano
-summary: Shoe and bag care app. Browse before-and-after work, book cleaning services and track orders.
+summary: Full-stack app for booking a cleaning service in the US. Browse before-and-after work, book and track orders.
 role: Contributed
-roleNote: Mobile development on the public Google Play app
+roleNote: Full-stack development, as part of the team
 year: '2026'
-kind: Mobile app · Services
-stack: [Flutter, Dart]
+kind: Full-stack app · Services
+stack: [Full-stack, Mobile app]
 featured: true
 order: 3
 frame: phone
@@ -19,8 +19,8 @@ screenshots:
   - { src: ../../assets/projects/fixano/account.jpg, alt: Account menu with orders, addresses and affiliate dashboard }
 ---
 
-Fixano lets customers see restoration work through before-and-after sliders, choose a cleaning or repair service, and follow their orders, addresses and affiliate rewards from one account.
+Fixano is a full-stack app, deployed in the US, where people book a cleaning service. Customers see shoe and bag restorations through before-and-after sliders, choose a cleaning or repair service, and follow their orders, addresses and affiliate rewards from one account.
 
 ## My part
 
-I worked on the mobile app that is live on Google Play. The product belongs to the client and the code is under NDA, so this page shows the public app only.
+I was part of the team that built it. The app is live on Google Play. The product belongs to the client and the code is under NDA, so this page shows the public app only.
