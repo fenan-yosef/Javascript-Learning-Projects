@@ -17,6 +17,7 @@ const projects = defineCollection({
       featured: z.boolean().default(false),
       order: z.number(),
       status: z.enum(['live', 'coming-soon']).default('live'),
+      island: z.boolean().default(false),
       frame: z.enum(['phone', 'browser', 'poster']),
       icon: image().optional(),
       accent: z.string().default('#E2552B'),

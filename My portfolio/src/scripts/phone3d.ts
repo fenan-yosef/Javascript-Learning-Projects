@@ -3,6 +3,7 @@
 import {
   ACESFilmicToneMapping,
   Color,
+  ExtrudeGeometry,
   Group,
   Mesh,
   MeshBasicMaterial,
@@ -18,34 +19,57 @@ import {
   WebGLRenderer,
   type BufferGeometry,
 } from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { toCreasedNormals } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-type Tex = { app: string; src: string };
+type Tex = { app: string; src: string; island: boolean };
 
-// Dimensions in "phone widths" so they match the CSS frame (300px wide, 9:19, 9px bezel).
+// Dimensions in "phone widths" so they match the CSS frame (280px wide, 9:19, 9px bezel).
 const W = 1;
 const H = 19 / 9;
 const D = 0.085;
-const BEZEL = 9 / 300;
+const BEZEL = 9 / 280;
+const R = 38.4 / 280; // 2.4rem
 const SW = W - BEZEL * 2;
 const SH = H - BEZEL * 2;
-const SR = 30.4 / 300;
+const SR = R - BEZEL; // concentric with the body, so the bezel is even all round
 
-function roundedRect(w: number, h: number, r: number): BufferGeometry {
+function roundedShape(w: number, h: number, r: number): Shape {
   const s = new Shape();
   const x = -w / 2;
   const y = -h / 2;
+  // True circular arcs, like CSS border-radius.
   s.moveTo(x + r, y);
   s.lineTo(x + w - r, y);
-  s.quadraticCurveTo(x + w, y, x + w, y + r);
+  s.absarc(x + w - r, y + r, r, -Math.PI / 2, 0, false);
   s.lineTo(x + w, y + h - r);
-  s.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  s.absarc(x + w - r, y + h - r, r, 0, Math.PI / 2, false);
   s.lineTo(x + r, y + h);
-  s.quadraticCurveTo(x, y + h, x, y + h - r);
+  s.absarc(x + r, y + h - r, r, Math.PI / 2, Math.PI, false);
   s.lineTo(x, y + r);
-  s.quadraticCurveTo(x, y, x + r, y);
-  const g = new ShapeGeometry(s, 12);
+  s.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5, false);
+  return s;
+}
+
+// A slab whose face corners can be rounder than it is thick. (RoundedBoxGeometry
+// caps the radius at half the depth, which left the body squarer than the screen.)
+function slab(w: number, h: number, d: number, r: number, bevel: number): BufferGeometry {
+  const g = new ExtrudeGeometry(roundedShape(w - bevel * 2, h - bevel * 2, r - bevel), {
+    depth: d - bevel * 2,
+    bevelEnabled: true,
+    bevelSize: bevel,
+    bevelThickness: bevel,
+    bevelSegments: 5,
+    curveSegments: 24,
+  });
+  g.translate(0, 0, bevel - d / 2);
+  return toCreasedNormals(g, 0.6);
+}
+
+function roundedRect(w: number, h: number, r: number): BufferGeometry {
+  const x = -w / 2;
+  const y = -h / 2;
+  const g = new ShapeGeometry(roundedShape(w, h, r), 24);
   // Map UVs to the rectangle bounds so a texture spans the whole screen.
   const pos = g.attributes.position;
   const uv = g.attributes.uv;
@@ -91,7 +115,7 @@ export async function mountPhone(canvas: HTMLCanvasElement) {
   // Body
   const phone = new Group();
   const body = new Mesh(
-    new RoundedBoxGeometry(W, H, D, 8, 38.4 / 300),
+    slab(W, H, D, R, 0.02),
     new MeshPhysicalMaterial({ color: new Color('#16130f'), roughness: 0.32, metalness: 0.6, clearcoat: 1, clearcoatRoughness: 0.25 }),
   );
   phone.add(body);
@@ -111,17 +135,26 @@ export async function mountPhone(canvas: HTMLCanvasElement) {
   phone.add(front, back);
 
   // Dynamic island
-  const island = new Mesh(roundedRect(0.27, 0.067, 0.033), new MeshBasicMaterial({ color: '#0b0a08' }));
-  island.position.set(0, H / 2 - BEZEL - 0.06, D / 2 + 0.002);
-  phone.add(island);
+  // (sized to cover the one inside OneSong's screenshots), or a camera dot.
+  const camMat = new MeshBasicMaterial({ color: '#0b0a08' });
+  const island = new Mesh(roundedRect(0.31, 0.097, 0.0485), camMat);
+  island.position.set(0, H / 2 - BEZEL - 0.08, D / 2 + 0.002);
+  const dot = new Mesh(roundedRect(0.036, 0.036, 0.018), camMat);
+  dot.position.set(0, H / 2 - BEZEL - 0.036, D / 2 + 0.002);
+  const setCamera = (i: number) => {
+    island.visible = list[i].island;
+    dot.visible = !list[i].island;
+  };
+  setCamera(0);
+  phone.add(island, dot);
 
   // Camera bump on the back
   const bumpMat = new MeshPhysicalMaterial({ color: '#221e19', roughness: 0.25, metalness: 0.7, clearcoat: 1 });
-  const bump = new Mesh(new RoundedBoxGeometry(0.42, 0.42, 0.04, 6, 0.1), bumpMat);
+  const bump = new Mesh(slab(0.42, 0.42, 0.04, 0.1, 0.012), bumpMat);
   bump.position.set(-W / 2 + 0.3, H / 2 - 0.3, -D / 2 - 0.015);
   phone.add(bump);
   for (const [x, y] of [[-0.09, 0.09], [0.09, 0.09], [-0.09, -0.09]]) {
-    const lens = new Mesh(new RoundedBoxGeometry(0.13, 0.13, 0.03, 6, 0.065), new MeshPhysicalMaterial({ color: '#050505', roughness: 0.05, metalness: 0.2, clearcoat: 1 }));
+    const lens = new Mesh(slab(0.13, 0.13, 0.03, 0.0649, 0.008), new MeshPhysicalMaterial({ color: '#050505', roughness: 0.05, metalness: 0.2, clearcoat: 1 }));
     lens.position.set(bump.position.x + x, bump.position.y + y, -D / 2 - 0.04);
     phone.add(lens);
   }
@@ -186,6 +219,7 @@ export async function mountPhone(canvas: HTMLCanvasElement) {
     (back.material as MeshBasicMaterial).needsUpdate = true;
     fade = 0;
     current = i;
+    setCamera(i);
     if (appLabel) appLabel.textContent = list[i].app;
   };
   const timer = setInterval(next, 3200);

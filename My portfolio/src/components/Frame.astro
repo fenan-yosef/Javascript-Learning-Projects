@@ -11,9 +11,11 @@ interface Props {
   sizes?: string;
   priority?: boolean;
   url?: string;
+  /** The screenshot already contains a dynamic island: draw ours over it. */
+  island?: boolean;
   class?: string;
 }
-const { kind, src, alt, widths = [320, 480, 720], sizes = '(min-width: 1024px) 360px, 80vw', priority = false, url, class: cls = '' } = Astro.props;
+const { kind, src, alt, widths = [320, 480, 720], sizes = '(min-width: 1024px) 360px, 80vw', priority = false, url, island = false, class: cls = '' } = Astro.props;
 const host = url ? new URL(url).host : '';
 const loading = priority ? 'eager' : 'lazy';
 ---
@@ -21,9 +23,9 @@ const loading = priority ? 'eager' : 'lazy';
 {
   kind === 'phone' && (
     <div class:list={['relative mx-auto aspect-[9/19] w-full max-w-[280px] rounded-[2.4rem] bg-ink p-[9px] shadow-[0_30px_60px_-25px_rgba(22,19,15,0.45)]', cls]}>
-      <div class="relative h-full w-full overflow-hidden rounded-[1.9rem] bg-ink">
+      <div class="relative h-full w-full overflow-hidden rounded-[calc(2.4rem-9px)] bg-ink">
         <Image src={src} alt={alt} widths={widths} sizes={sizes} loading={loading} fetchpriority={priority ? 'high' : 'auto'} class="h-full w-full object-cover object-top" />
-        <span class="absolute top-2 left-1/2 h-5 w-20 -translate-x-1/2 rounded-full bg-ink" aria-hidden="true" />
+        <span class:list={['absolute left-1/2 -translate-x-1/2 rounded-full bg-ink', island ? 'top-[1.65%] h-[4.8%] w-[33%]' : 'top-[1%] aspect-square w-[3.8%]']} aria-hidden="true" />
       </div>
     </div>
   )

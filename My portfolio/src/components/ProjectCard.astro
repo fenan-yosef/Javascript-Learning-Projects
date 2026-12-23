@@ -20,10 +20,10 @@ const shipped = p.status === 'live' && (p.links.playStore || p.links.appStore);
     {
       p.frame === 'phone' ? (
         <div class="relative mx-auto max-w-[230px] transition-transform duration-700 [transition-timing-function:var(--ease-out-soft)] group-hover:-translate-y-2">
-          <Frame kind="phone" src={first.src} alt={first.alt} widths={[240, 460]} sizes="230px" />
+          <Frame kind="phone" island={p.island} src={first.src} alt={first.alt} widths={[240, 460]} sizes="230px" />
           {second && (
             <div class="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-              <Frame kind="phone" src={second.src} alt="" widths={[240, 460]} sizes="230px" />
+              <Frame kind="phone" island={p.island} src={second.src} alt="" widths={[240, 460]} sizes="230px" />
             </div>
           )}
         </div>

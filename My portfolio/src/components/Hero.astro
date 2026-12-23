@@ -8,12 +8,12 @@ import Icon from './Icon.astro';
 // Screens shown on the phone: real app screens only (phone-framed projects).
 const phoneProjects = (await getCollection('projects', (p) => p.data.frame === 'phone'))
   .sort((a, b) => a.data.order - b.data.order);
-const screens = phoneProjects.flatMap((p) => p.data.screenshots.slice(0, 2).map((s) => ({ ...s, app: p.data.name })));
+const screens = phoneProjects.flatMap((p) => p.data.screenshots.slice(0, 2).map((s) => ({ ...s, app: p.data.name, island: p.data.island })));
 const first = screens[0];
 
 // Pre-sized textures for the 3D phone (power-of-two friendly height, small file).
 const textures = await Promise.all(
-  screens.map(async (s) => ({ app: s.app, src: (await getImage({ src: s.src, width: 512, format: 'webp', quality: 80 })).src })),
+  screens.map(async (s) => ({ app: s.app, island: s.island, src: (await getImage({ src: s.src, width: 512, format: 'webp', quality: 80 })).src })),
 );
 ---
 
@@ -48,7 +48,7 @@ const textures = await Promise.all(
     <div class="relative md:col-span-5">
       <div class="absolute inset-x-6 top-10 bottom-0 -z-10 rounded-[3rem] bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-accent)_22%,transparent),transparent)] blur-2xl" aria-hidden="true"></div>
       <div class="relative mx-auto w-full max-w-[300px]" data-phone-stage>
-        <Frame kind="phone" src={first.src} alt={`${first.app}: ${first.alt}`} priority widths={[300, 600]} sizes="300px" class="transition-opacity duration-700" />
+        <Frame kind="phone" island={first.island} src={first.src} alt={`${first.app}: ${first.alt}`} priority widths={[300, 600]} sizes="300px" class="transition-opacity duration-700" />
         <canvas
           class="pointer-events-none absolute top-1/2 left-1/2 h-[135%] w-[200%] -translate-x-1/2 -translate-y-1/2 opacity-0 transition-opacity duration-700"
           data-phone-canvas

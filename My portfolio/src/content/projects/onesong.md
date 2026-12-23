@@ -9,6 +9,7 @@ stack: [Flutter, React, Vite, Firebase, Cloud Functions, Spotify API, StoreKit, 
 featured: true
 order: 1
 frame: phone
+island: true
 icon: ../../assets/projects/onesong/icon.png
 accent: '#F29A1F'
 links:
